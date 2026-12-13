@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediConnect | Appointment Management</title>
+
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="appointments.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <img src="mediconnect-logo.png" alt="MediConnect Logo">
+        <h1>Appointment Management</h1>
+        <a href="admin-dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main>
+
+        <!-- Book Appointment Section -->
+        <section class="appointment-form">
+
+            <h2>Book New Appointment</h2>
+
+            <form id="appointmentForm">
+
+                <label for="patientName">Patient Name</label>
+                <select id="patientName" required>
+                    <option value="">Loading Patients...</option>
+                </select>
+
+                <label for="doctorName">Doctor Name</label>
+                <select id="doctorName" required>
+                    <option value="">Loading Doctors...</option>
+                </select>
+
+                <label for="appointmentDate">Appointment Date</label>
+                <input
+                    type="date"
+                    id="appointmentDate"
+                    required
+                >
+
+                <label for="appointmentTime">Appointment Time</label>
+                <select id="appointmentTime" required>
+                    <option value="">Select Doctor and Date First</option>
+                </select>
+
+                <label for="reason">Reason for Appointment</label>
+                <textarea
+                    id="reason"
+                    rows="4"
+                    maxlength="255"
+                    placeholder="Tell us briefly how we can help you..."
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Book Appointment
+                </button>
+
+            </form>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+            <!-- Appointment Rules -->
+            <div class="appointment-rules">
+
+                <div class="rules-heading">
+                    <span class="rules-icon">✦</span>
+
+                    <div>
+                        <h3>A Little Guide to Better Care</h3>
+                        <p>Your journey to better health starts with a well-planned appointment.</p>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <span class="rule-icon">📅</span>
+                    <div>
+                        <strong>Care Has Its Days</strong>
+                        <p>Our clinic welcomes appointments from Monday to Friday. Weekends are reserved for rest and renewal.</p>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <span class="rule-icon">☀️</span>
+                    <div>
+                        <strong>Find Your Perfect Time</strong>
+                        <p>Choose a convenient appointment between 10:00 AM and 6:00 PM. Our final booking begins at 5:50 PM.</p>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <span class="rule-icon">⏳</span>
+                    <div>
+                        <strong>Every Minute Matters</strong>
+                        <p>Appointments are organised into dedicated 10-minute time slots for a smoother scheduling experience.</p>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <span class="rule-icon">🩺</span>
+                    <div>
+                        <strong>Your Doctor, Your Schedule</strong>
+                        <p>Every doctor has an independent appointment calendar. Explore available timings and choose what works best.</p>
+                    </div>
+                </div>
+
+                <div class="rule-item">
+                    <span class="rule-icon">💙</span>
+                    <div>
+                        <strong>Flexibility Comes First</strong>
+                        <p>Plans can change. Cancel an appointment when needed, and its time slot becomes available for another booking.</p>
+                    </div>
+                </div>
+
+                <div class="rules-footer">
+                    Better planning. Smoother appointments. Care that puts you first.
+                    <span>— The MediConnect Experience</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- All Appointments Section -->
+        <section class="appointment-list">
+
+            <h2>All Appointments</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="appointmentTable">
+                        <tr>
+                            <td colspan="7">
+                                Loading appointments...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="appointments.js"></script>
+
+</body>
+</html>

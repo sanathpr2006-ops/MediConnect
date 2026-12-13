@@ -1,0 +1,482 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #071629;
+    color: #eaf7ff;
+}
+
+/* NAVBAR */
+
+header {
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(8, 29, 53, 0.96);
+    border-bottom: 1px solid rgba(65, 204, 255, 0.25);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+}
+
+.logo-image {
+    height: 65px;
+    width: 260px;
+    object-fit: contain;
+    display: block;
+}
+
+.logo span {
+    color: #35d5ff;
+}
+
+.logo .logo-icon {
+    color: #35d5ff;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #c5d9e9;
+    font-size: 15px;
+    transition: 0.3s;
+	padding: 10px 14px;
+	border-radius: 20px;
+	transition: 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: #35d5ff;
+    text-shadow: 0 0 12px #35d5ff;
+}
+
+.login-btn {
+    text-decoration: none;
+    color: #061629;
+    background: linear-gradient(135deg, #35d5ff, #72f0df);
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 0 18px rgba(53, 213, 255, 0.3);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 540px;
+    padding: 70px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 40%, rgba(0, 174, 255, 0.19), transparent 35%),
+        linear-gradient(135deg, #0b2340, #071629 75%);
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 55px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 12px;
+    text-shadow: 0 5px 25px rgba(53, 213, 255, 0.15);
+}
+
+.hero-content h1 span {
+    color: #35d5ff;
+}
+
+.hero-content h2 {
+    font-size: 23px;
+    color: #a9c8df;
+    margin-bottom: 24px;
+}
+
+.hero-content h3 {
+    font-size: 32px;
+    color: #35d5ff;
+    margin-bottom: 18px;
+}
+
+.hero-content p {
+    max-width: 480px;
+    color: #b7ccdc;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.get-started {
+    display: inline-block;
+    padding: 15px 32px;
+    color: #061629;
+    background: linear-gradient(120deg, #35d5ff, #70f0df);
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 800;
+    box-shadow: 0 0 25px rgba(53, 213, 255, 0.35);
+    transition: 0.3s;
+}
+
+.get-started:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px rgba(53, 213, 255, 0.65);
+}
+
+/* IMAGE */
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    position: relative;
+}
+
+.hero-image img {
+    width: 125%;
+    max-width: 600px;
+    height: 520px;
+    object-fit: contain;
+    object-position: center;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    filter: brightness(1.05) contrast(1.08);
+}
+
+/* SERVICES */
+
+.services {
+    padding: 75px 7%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    background: #091c32;
+}
+
+.card {
+    width: 300px;
+    min-height: 290px;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 22px;
+
+    background: rgba(20, 46, 73, 0.65);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(53, 213, 255, 0.3);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.3),
+        inset 0 0 20px rgba(53, 213, 255, 0.03);
+
+    transition: all 0.35s ease;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.03);
+    border-color: #35d5ff;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(53, 213, 255, 0.25);
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    border-color: #35d5ff;
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(53, 213, 255, 0.2);
+}
+
+.service-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 38px;
+    border-radius: 20px;
+
+    background: rgba(53, 213, 255, 0.10);
+    border: 1px solid rgba(53, 213, 255, 0.25);
+
+    box-shadow: 0 0 25px rgba(53, 213, 255, 0.12);
+    filter: drop-shadow(0 0 8px rgba(53, 213, 255, 0.35));
+}
+
+.card h3 {
+    color: #55ddff;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #b3c8d9;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.card a {
+    display: inline-block;
+    padding: 11px 22px;
+    border: 1px solid #35d5ff;
+    border-radius: 25px;
+    color: #35d5ff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.card a:hover {
+    background: #35d5ff;
+    color: #071629;
+    box-shadow: 0 0 20px rgba(53, 213, 255, 0.4);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #a9c8df;
+    background: #061426;
+    border-top: 1px solid rgba(53, 213, 255, 0.2);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image img {
+        height: auto;
+    }
+}
+
+.section-heading {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    color: #35d5ff;
+    margin-bottom: 12px;
+    text-shadow: 0 0 15px rgba(53, 213, 255, 0.35);
+}
+
+.section-heading p {
+    color: #b7ccdc;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+nav a:hover {
+    background: rgba(53, 213, 255, 0.12);
+    box-shadow: 0 0 15px rgba(53, 213, 255, 0.15);
+}
+
+
+/* ================================
+   APPOINTMENT SECTION
+================================ */
+
+#appointments {
+    padding: 80px 8%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+#appointments .section-heading {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+#appointmentForm {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#appointments .card {
+    width: 100%;
+    max-width: 700px;
+    box-sizing: border-box;
+    padding: 35px;
+    margin: 0 auto;
+    border-radius: 20px;
+}
+
+#appointmentForm label {
+    display: block;
+    text-align: left;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+#appointmentForm input,
+#appointmentForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: inherit;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+#appointmentForm input:focus,
+#appointmentForm textarea:focus {
+    border-color: #36cfc9;
+    box-shadow: 0 0 10px rgba(54,207,201,0.2);
+}
+
+#appointmentForm textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+#appointmentForm button,
+#appointments .card > button {
+    padding: 14px 22px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #36cfc9, #168fbd);
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#appointmentForm button:hover,
+#appointments .card > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(54,207,201,0.25);
+}
+
+#bookingMessage {
+    text-align: center;
+    margin-top: 15px;
+}
+
+#appointmentList {
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+#appointmentList > div {
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+@media (max-width: 600px) {
+    #appointments {
+        padding: 50px 5%;
+    }
+
+    #appointments .card {
+        padding: 22px;
+    }
+}
+
+.profile-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.25);
+    transition: 0.3s ease;
+}
+
+.profile-avatar:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.5);
+}
+.login-logo {
+    display: block;
+    width: 250px;
+    max-width: 100%;
+    height: 75px;
+    object-fit: contain;
+    margin: 0 auto 15px;
+}

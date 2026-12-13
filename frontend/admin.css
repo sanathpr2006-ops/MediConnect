@@ -1,0 +1,376 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #e4f3ff;
+    color: #18324b;
+}
+
+.topbar {
+    background: #ffffff;
+    min-height: 85px;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 3px 15px rgba(20, 75, 120, 0.08);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.brand h2 {
+    color: #087fc1;
+    font-size: 23px;
+}
+
+.brand p {
+    color: #7890a5;
+    font-size: 13px;
+}
+
+.logout-btn,
+.refresh-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.logout-btn {
+    background: #e0f2ff;
+    color: #087fc1;
+}
+
+.logout-btn:hover,
+.refresh-btn:hover {
+    opacity: 0.85;
+}
+
+.container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 35px auto;
+}
+
+.welcome-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.welcome-section h1 {
+    font-size: 29px;
+    margin-bottom: 7px;
+    color: #124b75;
+}
+
+.welcome-section p,
+.section-heading p,
+.management-section > p {
+    color: #6689a5;
+}
+
+.refresh-btn {
+    background: #0788cc;
+    color: white;
+}
+
+.message {
+    color: #d34b4b;
+    margin-bottom: 12px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 23px;
+    min-height: 150px;
+    box-shadow: 0 5px 20px rgba(20, 75, 120, 0.08);
+    border: 1px solid #cce8fa;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #dff2ff;
+    color: #0788cc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.stat-card p {
+    color: #6689a5;
+    font-size: 14px;
+}
+
+.stat-card h2 {
+    color: #173b59;
+    font-size: 27px;
+    margin-top: 7px;
+}
+
+.stat-card small {
+    display: block;
+    color: #899baa;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.appointments-section,
+.management-section {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(20, 75, 120, 0.08);
+    border: 1px solid #cce8fa;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2,
+.management-section h2 {
+    margin-bottom: 7px;
+    color: #124b75;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    background: #e2f3ff;
+    color: #176b9e;
+    text-align: left;
+    padding: 14px;
+    font-size: 13px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e5f1f9;
+    font-size: 13px;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #e7f6ee;
+    color: #23834c;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.cancelled {
+    background: #fff0f0;
+    color: #c44b4b;
+}
+
+.status.other {
+    background: #fff6e5;
+    color: #a66b12;
+}
+
+.management-section > p {
+    margin-bottom: 20px;
+}
+
+.management-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+}
+
+.management-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: inherit;
+    padding: 20px;
+    border: 1px solid #cce8fa;
+    border-radius: 12px;
+    transition: 0.2s;
+    background: #ffffff;
+}
+
+.management-card:hover {
+    border-color: #78c7ed;
+    background: #f0f9ff;
+    transform: translateY(-2px);
+}
+
+.management-icon {
+    width: 48px;
+    height: 48px;
+    background: #dff2ff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.management-card h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.management-card p {
+    color: #6689a5;
+    font-size: 12px;
+}
+
+.management-card > span {
+    margin-left: auto;
+    color: #0788cc;
+    font-size: 23px;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: #7898af;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 94%;
+        margin-top: 25px;
+    }
+
+    .welcome-section {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .appointments-section,
+    .management-section {
+        padding: 17px;
+    }
+}
+
+/* Dashboard status message */
+.message {
+    color: #16834a;
+    font-weight: 600;
+    margin: 15px 0;
+}
+
+/* Individual appointment cards */
+.appointment-card {
+    background: #f5faff;
+    border: 1px solid #d5eaff;
+    border-left: 5px solid #1596d2;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 15px 0;
+    box-shadow: 0 3px 10px rgba(20, 100, 150, 0.08);
+}
+
+.appointment-card p {
+    color: #29465e;
+    margin: 7px 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.appointment-card p:last-child {
+    font-weight: 700;
+}
+
+/* APPOINTMENT LIST CONTAINER */
+#adminAppointments {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+/* INDIVIDUAL APPOINTMENT CARD */
+.appointment-card {
+    background: #ffffff;
+    border: 1px solid #d5e8f7;
+    border-left: 5px solid #269bd6;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 0;
+    box-shadow: 0 4px 14px rgba(30, 100, 150, 0.09);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.appointment-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(30, 100, 150, 0.15);
+}
+
+/* APPOINTMENT DETAILS */
+.appointment-card p {
+    color: #29445b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+}
+
+.appointment-card p:first-child {
+    color: #087fbd;
+    font-size: 16px;
+    font-weight: 700;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e3eef7;
+}
+
+/* STATUS MESSAGE */
+.message {
+    color: #16834a;
+    font-weight: 600;
+    margin: 12px 0;
+}
+

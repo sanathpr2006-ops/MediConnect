@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <img src="mediconnect-logo.png" alt="MediConnect Logo">
+        <div>
+            <h2>MediConnect</h2>
+            <p>Hospital Administration</p>
+        </div>
+    </div>
+
+    <button class="logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+    <div class="welcome-section">
+        <div>
+            <h1 id="welcomeName">Welcome, Admin!</h1>
+            <p>Hospital Administration Dashboard</p>
+        </div>
+
+        <button class="refresh-btn" onclick="loadDashboard()">
+            Refresh Dashboard
+        </button>
+    </div>
+
+    <p class="message" id="dashboardStatus"></p>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon">♙</div>
+            <p>Total Patients</p>
+            <h2 id="totalPatients">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⚕</div>
+            <p>Total Doctors</p>
+            <h2 id="totalDoctors">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">▣</div>
+            <p>Total Appointments</p>
+            <h2 id="totalAppointments">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">₹</div>
+            <p>Total Revenue</p>
+            <h2 id="totalRevenue">Not available</h2>
+            <small>Billing feature not configured</small>
+        </div>
+
+    </div>
+
+    <div class="appointments-section">
+        <div class="section-heading">
+            <h2>All Appointments</h2>
+            <p>View hospital appointment records.</p>
+        </div>
+
+        <div id="adminAppointments">
+            Loading appointments...
+        </div>
+    </div>
+
+    <div class="management-section">
+
+        <h2>Hospital Management</h2>
+        <p>Manage hospital operations from one place.</p>
+
+        <div class="management-grid">
+
+            <a href="patients.html" class="management-card">
+                <div class="management-icon">♙</div>
+                <div>
+                    <h3>Patient Management</h3>
+                    <p>View and manage patients</p>
+                </div>
+                <span>›</span>
+            </a>
+
+            <a href="doctor-management.html" class="management-card">
+                <div class="management-icon">⚕</div>
+                <div>
+                    <h3>Doctor Management</h3>
+                    <p>Manage doctor details</p>
+                </div>
+                <span>›</span>
+            </a>
+
+            <a href="appointments.html" class="management-card">
+                <div class="management-icon">▣</div>
+                <div>
+                    <h3>Appointment Management</h3>
+                    <p>View appointment records</p>
+                </div>
+                <span>›</span>
+            </a>
+
+            <div class="management-card">
+                <div class="management-icon">₹</div>
+                <div>
+                    <h3>Billing and Revenue</h3>
+                    <p>Feature not available yet</p>
+                </div>
+            </div>
+
+            <div class="management-card">
+                <div class="management-icon">♧</div>
+                <div>
+                    <h3>Staff Management</h3>
+                    <p>Feature not available yet</p>
+                </div>
+            </div>
+
+            <div class="management-card">
+                <div class="management-icon">▤</div>
+                <div>
+                    <h3>Salary Management</h3>
+                    <p>Feature not available yet</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 MediConnect | Hospital Management System
+</footer>
+
+<script>
+    const role = sessionStorage.getItem("mediconnectRole");
+
+    if (
+        sessionStorage.getItem("mediconnectLoggedIn") !== "true" ||
+        role !== "ADMIN"
+    ) {
+        window.location.href = "login.html";
+    }
+
+    const adminName = sessionStorage.getItem("mediconnectName");
+
+    if (adminName) {
+        document.getElementById("welcomeName").textContent =
+            "Welcome, " + adminName + "!";
+    }
+
+    function logout() {
+        sessionStorage.clear();
+        window.location.href = "login.html";
+    }
+
+    async function loadDashboard() {
+
+        const status = document.getElementById("dashboardStatus");
+        const container = document.getElementById("adminAppointments");
+
+        status.textContent = "Loading dashboard...";
+        container.textContent = "Loading appointments...";
+
+        try {
+
+            const [
+                patientsResponse,
+                doctorsResponse,
+                appointmentsResponse
+            ] = await Promise.all([
+                fetch("http://localhost:8081/api/patients"),
+                fetch("http://localhost:8081/api/doctors"),
+                fetch("http://localhost:8081/api/appointments")
+            ]);
+
+            if (
+                !patientsResponse.ok ||
+                !doctorsResponse.ok ||
+                !appointmentsResponse.ok
+            ) {
+                throw new Error("Unable to load dashboard APIs.");
+            }
+
+            const patients = await patientsResponse.json();
+            const doctors = await doctorsResponse.json();
+            const appointments = await appointmentsResponse.json();
+
+            document.getElementById("totalPatients").textContent =
+                patients.length;
+
+            document.getElementById("totalDoctors").textContent =
+                doctors.length;
+
+            document.getElementById("totalAppointments").textContent =
+                appointments.length;
+
+            document.getElementById("totalRevenue").textContent =
+                "Not available";
+
+            container.innerHTML = "";
+
+            if (!Array.isArray(appointments) || appointments.length === 0) {
+
+                container.textContent = "No appointments found.";
+
+            } else {
+
+                appointments.forEach(appointment => {
+
+                    const card = document.createElement("div");
+                    card.className = "appointment-card";
+
+                    const details = [
+                        "Appointment ID: " +
+                        (appointment.appointmentId ?? appointment.appointment_id ?? "-"),
+
+                        "Patient: " +
+                        (appointment.patientName ?? appointment.patient_name ?? "-"),
+
+                        "Doctor: " +
+                        (appointment.doctorName ?? appointment.doctor_name ?? "-"),
+
+                        "Date: " +
+                        (appointment.appointmentDate ?? appointment.appointment_date ?? "-"),
+
+                        "Time: " +
+                        (appointment.appointmentTime ?? appointment.appointment_time ?? "-"),
+
+                        "Reason: " +
+                        (appointment.reason ?? "-"),
+
+                        "Status: " +
+                        (appointment.status ?? "-")
+                    ];
+
+                    details.forEach(detail => {
+                        const paragraph = document.createElement("p");
+                        paragraph.textContent = detail;
+                        card.appendChild(paragraph);
+                    });
+
+                    container.appendChild(card);
+                });
+            }
+
+            status.textContent =
+                "Dashboard information loaded successfully.";
+
+        } catch (error) {
+
+            console.error("Dashboard error:", error);
+
+            status.textContent =
+                "Could not load dashboard information. Check backend APIs.";
+
+            container.textContent =
+                "Unable to load appointments.";
+        }
+    }
+
+    if (
+        sessionStorage.getItem("mediconnectLoggedIn") === "true" &&
+        role === "ADMIN"
+    ) {
+        loadDashboard();
+    }
+</script>
+
+</body>
+</html>

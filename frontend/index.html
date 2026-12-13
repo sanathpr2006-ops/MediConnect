@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediConnect | Patient Healthcare System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Profile menu */
+        .profile-menu {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+            transition: 0.3s ease;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 18px rgba(0, 212, 255, 0.5);
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 52px;
+            right: 0;
+            min-width: 165px;
+            background: #10283b;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            padding: 8px;
+            z-index: 1000;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .profile-dropdown a,
+        .profile-dropdown button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            color: white;
+            background: transparent;
+            border: none;
+            text-align: left;
+            text-decoration: none;
+            cursor: pointer;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .profile-dropdown a:hover,
+        .profile-dropdown button:hover {
+            background: rgba(0,212,255,0.15);
+            border-radius: 6px;
+        }
+
+        .profile-dropdown[hidden] {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+
+        <div class="logo">
+            <img src="mediconnect-logo.png"
+                 alt="MediConnect Logo"
+                 class="logo-image">
+        </div>
+
+        <nav>
+            <a href="#" class="active">⌂ Home</a>
+            <a href="#services">▦ Services</a>
+            <a href="#about">ⓘ About</a>
+            <a href="#contact">☎ Contact</a>
+        </nav>
+
+        <a href="login.html" class="login-btn" id="loginLink">
+            ♟ Login
+        </a>
+
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Medi<span>Connect</span></h1>
+
+            <h2>Patient Healthcare System</h2>
+
+            <h3>Your Health, Our Priority.</h3>
+
+            <p>
+                Book appointments, manage your medical records
+                and find blood donors — all in one place.
+            </p>
+
+            <a href="#services" class="get-started">
+                Get Started →
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="doctor.png" alt="Doctor at MediConnect">
+        </div>
+
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+
+        <div class="section-heading">
+            <h2>Our Healthcare Services</h2>
+            <p>Everything you need for better healthcare, all in one place.</p>
+        </div>
+
+        <div class="card">
+
+            <div class="service-icon">📅</div>
+
+            <h3>Appointment Management</h3>
+
+            <p>Book and manage your appointments easily.</p>
+
+            <a href="#appointments">Book Appointment</a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="service-icon">🗂️</div>
+
+            <h3>Medical Records</h3>
+
+            <p>Access your medical history securely anytime.</p>
+
+            <a href="login.html">View Records</a>
+
+        </div>
+
+        <div class="card">
+
+            <div class="service-icon">🩸</div>
+
+            <h3>Blood Donor Directory</h3>
+
+            <p>Find or become a blood donor to save lives.</p>
+
+            <a href="login.html">Find Donors</a>
+
+        </div>
+
+    </section>
+
+    <!-- Appointment Booking Section -->
+    <section id="appointments" class="services">
+
+        <div class="section-heading">
+            <h2>Book an Appointment</h2>
+            <p>Login to your account to request an appointment.</p>
+        </div>
+
+        <div class="card" id="appointmentLoginNotice">
+
+            <h3>Login Required</h3>
+
+            <p>Please sign in before booking an appointment.</p>
+
+            <a href="login.html" class="get-started">
+                Login Now →
+            </a>
+
+        </div>
+
+        <div class="card" id="appointmentBookingCard" hidden>
+
+            <form id="appointmentForm">
+
+                <label for="patientName">Patient Name</label>
+                <input type="text" id="patientName" required>
+
+                <label for="doctorName">Doctor Name</label>
+                <input type="text" id="doctorName" required>
+
+                <label for="appointmentDate">Appointment Date</label>
+                <input type="date" id="appointmentDate" required>
+
+                <label for="appointmentTime">Appointment Time</label>
+                <input type="time" id="appointmentTime" required>
+
+                <label for="reason">Reason</label>
+                <textarea id="reason" required></textarea>
+
+                <button type="submit">Book Appointment</button>
+
+            </form>
+
+            <p id="bookingMessage"></p>
+
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="services">
+
+        <div class="section-heading">
+
+            <h2>About MediConnect</h2>
+
+            <p>
+                MediConnect is a student healthcare management project
+                designed to simplify appointment management,
+                medical records and blood donor discovery.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <p>© 2026 MediConnect | Patient Healthcare System</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        const API_URL = "http://localhost:8081/api/appointments";
+
+        // Temporary frontend login indicator
+        const loggedIn =
+            sessionStorage.getItem("mediconnectLoggedIn") === "true";
+
+        const notice =
+            document.getElementById("appointmentLoginNotice");
+
+        const bookingCard =
+            document.getElementById("appointmentBookingCard");
+
+        // Show profile icon after login
+        if (loggedIn) {
+
+            notice.hidden = true;
+            bookingCard.hidden = false;
+
+            const loginLink =
+                document.getElementById("loginLink");
+
+            loginLink.outerHTML = `
+                <div class="profile-menu" id="profileMenu">
+
+                    <button class="profile-avatar"
+                            id="profileButton"
+                            type="button"
+                            aria-label="Open profile menu">
+
+                        <svg viewBox="0 0 24 24" width="25" height="25">
+                            <circle cx="12" cy="8" r="4" fill="#10283b"/>
+                            <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"
+                                  fill="#10283b"/>
+                        </svg>
+
+                    </button>
+
+                    <div class="profile-dropdown"
+                         id="profileDropdown"
+                         hidden>
+
+                        <a href="#about">My Profile</a>
+
+                        <button type="button" id="logoutButton">
+                            Logout
+                        </button>
+
+                    </div>
+
+                </div>
+            `;
+        }
+
+        // Profile dropdown
+        const profileButton =
+            document.getElementById("profileButton");
+
+        const profileDropdown =
+            document.getElementById("profileDropdown");
+
+        const logoutButton =
+            document.getElementById("logoutButton");
+
+        if (profileButton) {
+
+            profileButton.addEventListener("click", function() {
+
+                profileDropdown.hidden =
+                    !profileDropdown.hidden;
+
+            });
+
+        }
+
+        // Logout
+        if (logoutButton) {
+
+            logoutButton.addEventListener("click", function() {
+
+                sessionStorage.removeItem("mediconnectLoggedIn");
+
+                window.location.href = "index.html";
+
+            });
+
+        }
+
+        // Appointment booking
+        document.getElementById("appointmentForm")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                if (sessionStorage.getItem("mediconnectLoggedIn") !== "true") {
+
+                    window.location.href = "login.html";
+                    return;
+
+                }
+
+                const message =
+                    document.getElementById("bookingMessage");
+
+                const appointment = {
+
+                    patientName:
+                        document.getElementById("patientName").value,
+
+                    doctorName:
+                        document.getElementById("doctorName").value,
+
+                    appointmentDate:
+                        document.getElementById("appointmentDate").value,
+
+                    appointmentTime:
+                        document.getElementById("appointmentTime").value,
+
+                    reason:
+                        document.getElementById("reason").value
+
+                };
+
+                message.textContent = "Booking appointment...";
+
+                try {
+
+                    const response = await fetch(API_URL, {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(appointment)
+
+                    });
+
+                    const result = await response.text();
+
+                    if (!response.ok) {
+                        throw new Error(result);
+                    }
+
+                    message.textContent = result;
+
+                    document.getElementById("appointmentForm").reset();
+
+                } catch (error) {
+
+                    message.textContent =
+                        "Booking failed. Please try again.";
+
+                    console.error(error);
+
+                }
+
+            });
+
+    </script>
+
+</body>
+</html>

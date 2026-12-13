@@ -1,0 +1,15 @@
+
+spring.application.name=MediConnectBackend
+server.port=8081
+
+spring.datasource.url=${DB_URL}
+spring.datasource.password=${DB_PASSWORD}
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+logging.level.org.springframework.security=TRACE
+logging.level.org.springframework.web=DEBUG
+
+msg91.authkey=${MSG91_AUTHKEY:}
+msg91.template-id=${MSG91_TEMPLATE_ID:}
+msg91.sender-id=${MSG91_SENDER_ID:}
+msg91.enabled=${MSG91_ENABLED:false}

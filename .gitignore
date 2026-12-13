@@ -1,0 +1,31 @@
+
+# Java / Maven
+backend/target/
+backend/.settings/
+backend/.classpath
+backend/.project
+
+# Local configuration and secrets
+backend/src/main/resources/application.properties
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and generated files
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Unnecessary downloaded webpage resources
+frontend/docter_files/
+frontend/mediconnect-logo_files/

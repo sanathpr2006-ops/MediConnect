@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect | Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #eaf4ff, #f5f7fb);
+        }
+
+        .login-container {
+            width: 390px;
+            max-width: 92%;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.10);
+        }
+
+        .login-logo {
+            display: block;
+            width: 180px;
+            height: 60px;
+            object-fit: contain;
+            margin: 0 auto 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1769aa;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #1769aa;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 13px;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-button:hover {
+            background: #10558c;
+        }
+
+        .login-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #dc3545;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <img src="mediconnect-logo.png"
+             alt="MediConnect Logo"
+             class="login-logo">
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Login to your MediConnect account
+        </p>
+
+        <form id="loginForm">
+
+            <label for="role">Login As</label>
+
+            <select id="role" required>
+                <option value="">Select your role</option>
+                <option value="PATIENT">Patient</option>
+                <option value="DOCTOR">Doctor</option>
+                <option value="ADMIN">Admin</option>
+            </select>
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit"
+                    class="login-button"
+                    id="loginButton">
+                Login
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <div class="register-link">
+            New patient?
+            <a href="register.html">Create an account</a>
+        </div>
+
+    </div>
+
+    <script>
+
+        const loginForm = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+        const loginButton = document.getElementById("loginButton");
+
+        loginForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const selectedRole =
+                document.getElementById("role").value;
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            message.textContent = "";
+
+            if (!selectedRole || !email || !password) {
+                message.textContent = "Please fill in all fields.";
+                return;
+            }
+
+            loginButton.disabled = true;
+            loginButton.textContent = "Logging in...";
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:8081/api/auth/login",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            email: email,
+                            password: password
+                        })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    message.textContent =
+                        result.message || "Invalid email or password.";
+                    return;
+                }
+
+                const actualRole =
+                    String(result.role || "").toUpperCase();
+
+                if (actualRole !== selectedRole) {
+                    message.textContent =
+                        "You selected the wrong role for this account.";
+                    return;
+                }
+
+                if (
+                    actualRole !== "PATIENT" &&
+                    actualRole !== "DOCTOR" &&
+                    actualRole !== "ADMIN"
+                ) {
+                    message.textContent = "Invalid account role.";
+                    return;
+                }
+
+                // Save login information
+                sessionStorage.setItem(
+                    "mediconnectLoggedIn", "true"
+                );
+
+                sessionStorage.setItem(
+                    "mediconnectRole", actualRole
+                );
+
+                sessionStorage.setItem(
+                    "mediconnectName", result.fullName || ""
+                );
+
+                sessionStorage.setItem(
+                    "mediconnectEmail", email
+                );
+
+                // Redirect according to role
+                if (actualRole === "PATIENT") {
+
+                    window.location.href =
+                        "patient-dashboard.html";
+
+                } else if (actualRole === "DOCTOR") {
+
+                    window.location.href =
+                        "doctor-dashboard.html";
+
+                } else if (actualRole === "ADMIN") {
+
+                    window.location.href =
+                        "admin-dashboard.html";
+
+                }
+
+            } catch (error) {
+
+                console.error("Login error:", error);
+
+                message.textContent =
+                    "Cannot connect to MediConnect server. Please try again.";
+
+            } finally {
+
+                loginButton.disabled = false;
+                loginButton.textContent = "Login";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

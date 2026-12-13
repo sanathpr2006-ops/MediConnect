@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediConnect | Admin Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+<header>
+    <img src="mediconnect-logo.png" alt="MediConnect Logo" class="logo">
+    <div>
+        <span>Admin Dashboard</span>
+        <button onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<main>
+
+    <h2>Dashboard Overview</h2>
+    <p>Welcome to MediConnect Hospital Management System.</p>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>Total Patients</h3>
+            <p id="totalPatients">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Doctors</h3>
+            <p id="totalDoctors">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Appointments</h3>
+            <p id="totalAppointments">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Revenue</h3>
+            <p id="totalRevenue">₹0</p>
+        </div>
+
+    </section>
+
+    <h2 class="management-title">Management Sections</h2>
+
+    <section class="management">
+
+        <a href="patients.html" class="management-card">
+            <h3>Patient Management</h3>
+            <p>Register and manage patients.</p>
+            <span>Open →</span>
+        </a>
+
+        <a href="admin.html" class="management-card">
+            <h3>Doctor Management</h3>
+            <p>Add, view and manage doctors.</p>
+            <span>Open →</span>
+        </a>
+
+        <a href="appointments.html" class="management-card">
+            <h3>Appointment Management</h3>
+            <p>Manage patient appointments.</p>
+            <span>Open →</span>
+        </a>
+
+        <a href="billing.html" class="management-card">
+            <h3>Billing Management</h3>
+            <p>Manage bills and payments.</p>
+            <span>Open →</span>
+        </a>
+
+    </section>
+
+</main>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>
+

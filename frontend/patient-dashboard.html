@@ -1,0 +1,855 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediConnect | Patient Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(
+                135deg,
+                #eaf6ff,
+                #f5fbff,
+                #e8f4fc
+            );
+            color: #34495e;
+        }
+
+        /* HEADER */
+
+        header {
+            min-height: 155px;
+            padding: 10px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            background: linear-gradient(
+                120deg,
+                #d9efff,
+                #ffffff
+            );
+
+            box-shadow: 0 4px 15px rgba(50, 120, 180, 0.12);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+        }
+
+        header h1 {
+            color: #1769aa;
+            font-size: 27px;
+        }
+
+        header p {
+            color: #62819c;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            color: #1769aa;
+            font-size: 25px;
+        }
+
+        .welcome p {
+            color: #71869a;
+            margin-top: 5px;
+        }
+
+        /* DASHBOARD CARDS */
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(220px, 1fr)
+            );
+
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+
+            box-shadow: 0 5px 18px rgba(40, 100, 150, 0.10);
+
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card h3 {
+            color: #62819c;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .card h2 {
+            color: #1769aa;
+            font-size: 32px;
+            margin-top: 10px;
+        }
+
+        /* HEALTHCARE BUTTONS */
+
+        .section-title {
+            color: #1769aa;
+            margin-bottom: 18px;
+            font-size: 21px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(220px, 1fr)
+            );
+
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .action-btn {
+            background: linear-gradient(
+                135deg,
+                #2196df,
+                #48b5ed
+            );
+
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 17px 15px;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            cursor: pointer;
+
+            box-shadow: 0 4px 12px rgba(33, 150, 223, 0.18);
+
+            transition: 0.2s;
+        }
+
+        .action-btn:hover {
+            background: #1478bd;
+            transform: translateY(-2px);
+        }
+
+        /* APPOINTMENTS */
+
+        .appointments-section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+
+            box-shadow: 0 5px 18px rgba(40, 100, 150, 0.10);
+        }
+
+        .appointment-card {
+            border: 1px solid #e4eff7;
+            border-left: 5px solid #2196df;
+
+            border-radius: 11px;
+            padding: 18px;
+            margin-top: 15px;
+
+            background: #fbfdff;
+        }
+
+        .appointment-card h3 {
+            color: #1769aa;
+            margin-bottom: 10px;
+        }
+
+        .appointment-card p {
+            margin: 6px 0;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .status-booked {
+            background: #e1f5e9;
+            color: #21834b;
+        }
+
+        .status-completed {
+            background: #e2efff;
+            color: #1769aa;
+        }
+
+        .status-cancelled {
+            background: #ffe6e6;
+            color: #c0392b;
+        }
+
+        .cancel-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 7px;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+
+        .cancel-btn:hover {
+            background: #c0392b;
+        }
+
+        .message {
+            color: #71869a;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8298aa;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media(max-width: 600px) {
+
+            header {
+                flex-wrap: wrap;
+                min-height: auto;
+                padding: 15px;
+            }
+
+            .header-left {
+                gap: 10px;
+            }
+
+            .logo {
+                width: 90px;
+                height: 90px;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .welcome h2 {
+                font-size: 21px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="header-left">
+
+            <img src="mediconnect-logo.png"
+                 class="logo"
+                 alt="MediConnect Logo">
+
+            <div>
+                <h1>Patient Dashboard</h1>
+                <p>Your Health, Our Priority 💙</p>
+            </div>
+
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <section class="welcome">
+
+            <h2>Welcome, <span id="welcomeName">Patient</span>!</h2>
+
+            <p>Manage your appointments and healthcare information.</p>
+
+        </section>
+
+
+        <!-- DASHBOARD STATISTICS -->
+
+        <section class="dashboard-cards">
+
+            <div class="card">
+                <h3>Total Appointments</h3>
+                <h2 id="appointmentCount">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Medical Records</h3>
+                <h2 id="recordCount">0</h2>
+            </div>
+
+            <div class="card">
+                <h3>Prescriptions</h3>
+                <h2 id="prescriptionCount">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <h2 class="section-title">Healthcare Services</h2>
+
+        <section class="quick-actions">
+
+            <button class="action-btn"
+                    onclick="viewRecords()">
+                Previous Medical Records
+            </button>
+
+            <button class="action-btn"
+                    onclick="viewPrescriptions()">
+                View Prescriptions
+            </button>
+
+            <button class="action-btn"
+                    onclick="viewProfile()">
+                My Profile
+            </button>
+
+        </section>
+
+
+        <!-- APPOINTMENT LIST -->
+
+        <section class="appointments-section">
+
+            <h2 class="section-title">
+                My Appointments
+            </h2>
+
+            <div id="patientAppointments">
+
+                <div class="message">
+                    Loading appointments...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        © 2026 MediConnect | Your Health, Our Priority
+    </footer>
+
+
+    <script>
+
+        // LOGIN CHECK
+
+        const loggedIn =
+            sessionStorage.getItem("mediconnectLoggedIn");
+
+        const role =
+            sessionStorage.getItem("mediconnectRole");
+
+        const patientName =
+            sessionStorage.getItem("mediconnectName");
+
+        if (
+            loggedIn !== "true" ||
+            role !== "PATIENT" ||
+            !patientName
+        ) {
+            window.location.href = "login.html";
+        }
+
+
+        // DISPLAY PATIENT NAME
+
+        document.getElementById("welcomeName").textContent =
+            patientName || "Patient";
+
+
+        // LOGOUT
+
+        function logout() {
+
+            sessionStorage.removeItem("mediconnectLoggedIn");
+            sessionStorage.removeItem("mediconnectRole");
+            sessionStorage.removeItem("mediconnectName");
+
+            window.location.href = "login.html";
+        }
+
+
+        // OPEN MEDICAL RECORDS
+
+        function viewRecords() {
+
+            window.location.href = "medical-records.html";
+        }
+
+
+        // OPEN PRESCRIPTIONS
+
+        function viewPrescriptions() {
+
+            window.location.href =
+                "medical-records.html#prescriptions";
+        }
+
+
+        // PROFILE
+
+		
+		async function viewProfile() {
+
+		    const patientName = sessionStorage.getItem("mediconnectName");
+
+		    if (!patientName) {
+		        alert("Patient information not found. Please log in again.");
+		        return;
+		    }
+
+		    let oldModal = document.getElementById("profileModal");
+
+		    if (oldModal) {
+		        oldModal.remove();
+		    }
+
+		    const modal = document.createElement("div");
+		    modal.id = "profileModal";
+
+		    modal.style.cssText = `
+		        position: fixed;
+		        inset: 0;
+		        background: rgba(0,0,0,0.45);
+		        display: flex;
+		        justify-content: center;
+		        align-items: center;
+		        z-index: 9999;
+		        padding: 20px;
+		    `;
+
+		    modal.innerHTML = `
+		        <div style="
+		            background: white;
+		            width: 100%;
+		            max-width: 550px;
+		            max-height: 85vh;
+		            overflow-y: auto;
+		            padding: 30px;
+		            border-radius: 18px;
+		            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+		        ">
+
+		            <h2 style="color:#1769aa;margin-bottom:20px;">
+		                My Profile
+		            </h2>
+
+		            <div id="profileDetails">
+		                <p style="color:#46566a;">Loading profile...</p>
+		            </div>
+
+		            <button onclick="document.getElementById('profileModal').remove()"
+		                style="
+		                    margin-top:22px;
+		                    background:#2196df;
+		                    color:white;
+		                    border:none;
+		                    padding:11px 25px;
+		                    border-radius:9px;
+		                    cursor:pointer;
+		                ">
+		                Close
+		            </button>
+
+		        </div>
+		    `;
+
+		    document.body.appendChild(modal);
+
+		    try {
+
+		        const response = await fetch(
+		            "http://localhost:8081/api/patients"
+		        );
+
+		        if (!response.ok) {
+		            throw new Error("Unable to fetch patient details");
+		        }
+
+		        const patients = await response.json();
+
+		        const patient = patients.find(p =>
+		            p.fullName?.trim().toLowerCase() ===
+		            patientName.trim().toLowerCase()
+		        );
+
+		        const details = document.getElementById("profileDetails");
+
+		        if (!patient) {
+		            details.innerHTML =
+		                '<p style="color:#d9534f;">Patient profile not found.</p>';
+		            return;
+		        }
+
+		        function safe(value) {
+		            return String(value ?? "Not available")
+		                .replace(/&/g, "&amp;")
+		                .replace(/</g, "&lt;")
+		                .replace(/>/g, "&gt;")
+		                .replace(/"/g, "&quot;")
+		                .replace(/'/g, "&#039;");
+		        }
+
+		        const fields = [
+		            ["Full Name", patient.fullName],
+		            ["Email", patient.email],
+		            ["Phone", patient.phone],
+		            ["Date of Birth", patient.dateOfBirth],
+		            ["Gender", patient.gender],
+		            ["Blood Group", patient.bloodGroup],
+		            ["Address", patient.address]
+		        ];
+
+		        details.innerHTML = fields.map(field => `
+		            <div style="
+		                padding:13px 0;
+		                border-bottom:1px solid #e5eef5;
+		            ">
+		                <p style="
+		                    color:#1769aa;
+		                    font-size:13px;
+		                    font-weight:600;
+		                ">${field[0]}</p>
+
+		                <p style="
+		                    color:#46566a;
+		                    margin-top:4px;
+		                    overflow-wrap:anywhere;
+		                ">${safe(field[1])}</p>
+		            </div>
+		        `).join("");
+
+		    } catch (error) {
+
+		        document.getElementById("profileDetails").innerHTML =
+		            '<p style="color:#d9534f;">Could not load profile. Check the backend.</p>';
+
+		        console.error(error);
+		    }
+		}
+
+
+        // ESCAPE HTML
+
+        function escapeHTML(value) {
+
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+
+        // LOAD APPOINTMENTS
+
+        async function loadPatientAppointments() {
+
+            const container =
+                document.getElementById("patientAppointments");
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:8081/api/appointments"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load appointments.");
+                }
+
+                const appointments = await response.json();
+
+                const myAppointments = appointments.filter(
+                    appointment =>
+                        String(appointment.patientName || "")
+                            .trim()
+                            .toLowerCase() ===
+                        patientName.trim().toLowerCase()
+                );
+
+                document.getElementById("appointmentCount")
+                    .textContent = myAppointments.length;
+
+                if (myAppointments.length === 0) {
+
+                    container.innerHTML =
+                        '<div class="message">You have no appointments yet.</div>';
+
+                    return;
+                }
+
+                container.innerHTML = myAppointments.map(
+                    appointment => {
+
+                        const status =
+                            String(appointment.status || "BOOKED")
+                                .toUpperCase();
+
+                        const statusClass =
+                            status === "BOOKED"
+                                ? "status-booked"
+                                : status === "COMPLETED"
+                                    ? "status-completed"
+                                    : "status-cancelled";
+
+                        return `
+
+                            <div class="appointment-card">
+
+                                <h3>
+                                    Appointment #${escapeHTML(appointment.appointmentId)}
+                                </h3>
+
+                                <p>
+                                    <strong>Doctor:</strong>
+                                    ${escapeHTML(appointment.doctorName)}
+                                </p>
+
+                                <p>
+                                    <strong>Date:</strong>
+                                    ${escapeHTML(appointment.appointmentDate)}
+                                </p>
+
+                                <p>
+                                    <strong>Time:</strong>
+                                    ${escapeHTML(appointment.appointmentTime)}
+                                </p>
+
+                                <p>
+                                    <strong>Reason:</strong>
+                                    ${escapeHTML(appointment.reason || "Not specified")}
+                                </p>
+
+                                <span class="status ${statusClass}">
+                                    ${escapeHTML(status)}
+                                </span>
+
+                                ${
+                                    status === "BOOKED"
+                                    ? `
+                                        <br>
+                                        <button class="cancel-btn"
+                                            onclick="cancelAppointment(${Number(appointment.appointmentId)})">
+                                            Cancel Appointment
+                                        </button>
+                                      `
+                                    : ""
+                                }
+
+                            </div>
+
+                        `;
+
+                    }
+                ).join("");
+
+            } catch (error) {
+
+                console.error(error);
+
+                container.innerHTML =
+                    '<div class="message">Unable to load appointments. Please check your backend.</div>';
+            }
+        }
+
+
+        // CANCEL APPOINTMENT
+        // Prototype implementation only.
+        // Backend ownership verification is still required.
+
+        async function cancelAppointment(appointmentId) {
+
+            const confirmed = confirm(
+                "Are you sure you want to cancel this appointment?"
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    `http://localhost:8081/api/appointments/${appointmentId}/status?status=CANCELLED`,
+                    {
+                        method: "PUT"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to cancel appointment.");
+                }
+
+                alert("Appointment cancelled successfully.");
+
+                loadPatientAppointments();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("Unable to cancel appointment. Please try again.");
+            }
+        }
+
+
+        // LOAD MEDICAL RECORDS AND PRESCRIPTION COUNTS
+
+        async function loadMedicalRecordCounts() {
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:8081/api/medical-records/patient/"
+                    + encodeURIComponent(patientName)
+                );
+
+                if (!response.ok) {
+                    throw new Error("Unable to load medical records.");
+                }
+
+                const records = await response.json();
+
+                document.getElementById("recordCount")
+                    .textContent = records.length;
+
+                const prescriptionCount = records.filter(
+                    record =>
+                        record.prescription &&
+                        record.prescription.trim() !== ""
+                ).length;
+
+                document.getElementById("prescriptionCount")
+                    .textContent = prescriptionCount;
+
+            } catch (error) {
+
+                console.error("Medical records error:", error);
+
+                document.getElementById("recordCount")
+                    .textContent = "—";
+
+                document.getElementById("prescriptionCount")
+                    .textContent = "—";
+            }
+        }
+
+
+        // LOAD DASHBOARD DATA
+
+        if (
+            loggedIn === "true" &&
+            role === "PATIENT" &&
+            patientName
+        ) {
+
+            loadPatientAppointments();
+
+            loadMedicalRecordCounts();
+
+        }
+
+    </script>
+
+</body>
+</html>
